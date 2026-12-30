@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Auth;
 use Kneu\Petition\Http\Controllers\Controller;
 use Kneu\Petition\User;
 use Laravel\Socialite\Facades\Socialite;
-use Laravel\Socialite\Two\User as KneuUser;
+use SocialiteProviders\Kneu\Provider as KneuProvider;
+use SocialiteProviders\Manager\OAuth2\User as KneuUser;
 
 class LoginController extends Controller implements HasMiddleware
 {
@@ -28,11 +29,15 @@ class LoginController extends Controller implements HasMiddleware
     }
 
     /**
-     * @return \Kneu\Petition\Socialite\KneuProvider
+     * @return KneuProvider
      */
     protected function getProvider()
     {
-        return Socialite::with('kneu');
+        // KNEU_REDIRECT_URI може бути не задано або зібрано як "${APP_URL}/login/complete"
+        // з APP_URL, що закінчується на "/", тож прибираємо подвійні слеші у шляху
+        $redirectUri = preg_replace('~(?<!:)/{2,}~', '/', config('services.kneu.redirect') ?: route('login.complete'));
+
+        return Socialite::driver('kneu')->redirectUrl($redirectUri);
     }
 
     public function login(Request $request)

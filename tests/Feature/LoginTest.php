@@ -2,12 +2,13 @@
 
 namespace Tests\Feature;
 
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Kneu\Petition\Socialite\KneuProvider;
 use Kneu\Petition\User;
 use Laravel\Socialite\Facades\Socialite;
-use Laravel\Socialite\Two\User as SocialiteUser;
-use Mockery;
 use Tests\TestCase;
 
 class LoginTest extends TestCase
@@ -64,15 +65,37 @@ class LoginTest extends TestCase
             'last_name' => 'Шевченко',
             'type' => 'student',
             'student_id' => 456,
+            'name' => 'Шевченко Тарас Григорович',
         ];
 
-        $provider = Mockery::mock(KneuProvider::class);
-        $provider->shouldReceive('user')->andReturn((new SocialiteUser())->setRaw($raw)->map($raw));
-        Socialite::shouldReceive('with')->with('kneu')->andReturn($provider);
+        // відповіді auth.kneu.edu.ua: спершу токен, потім профіль
+        $sent = [];
+        $stack = HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['access_token' => 'the-token', 'token_type' => 'Bearer', 'expires_in' => 3600, 'user_id' => 123])),
+            new Response(200, [], json_encode($raw)),
+        ]));
+        $stack->push(Middleware::history($sent));
+        config([
+            'services.kneu.guzzle' => ['handler' => $stack],
+            'services.kneu.redirect' => 'http://localhost//login/complete',
+        ]);
 
-        $this->get('/login/complete')
+        parse_str(parse_url($this->get('/login')->headers->get('Location'), PHP_URL_QUERY), $query);
+        // провайдер пам'ятає запит, для якого його створено
+        Socialite::forgetDrivers();
+
+        $this->get('/login/complete?' . http_build_query(['code' => 'the-code', 'state' => $query['state']]))
             ->assertRedirect('/')
             ->assertSessionHas('userName', 'Тарас Шевченко');
+
+        parse_str((string) $sent[0]['request']->getBody(), $form);
+        $this->assertSame('the-code', $form['code']);
+        $this->assertSame($query['redirect_uri'], $form['redirect_uri']);
+        $this->assertSame(
+            $query['code_challenge'],
+            rtrim(strtr(base64_encode(hash('sha256', $form['code_verifier'], true)), '+/', '-_'), '=')
+        );
+        $this->assertSame('Bearer the-token', $sent[1]['request']->getHeaderLine('Authorization'));
 
         $user = User::findOrFail(123);
         $this->assertSame('Шевченко', $user->last_name);

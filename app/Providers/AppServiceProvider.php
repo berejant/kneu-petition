@@ -3,14 +3,15 @@
 namespace Kneu\Petition\Providers;
 
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Kneu\Petition\Petition;
 use Kneu\Petition\PetitionComment;
 use Kneu\Petition\Policies\PetitionCommentPolicy;
 use Kneu\Petition\Policies\PetitionPolicy;
-use Kneu\Petition\Socialite\KneuProvider;
-use Laravel\Socialite\Facades\Socialite;
+use SocialiteProviders\Kneu\KneuExtendSocialite;
+use SocialiteProviders\Manager\SocialiteWasCalled;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,15 +27,7 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapThree();
 
-        Socialite::extend('kneu', function ($app) {
-            $config = $app['config']['services.kneu'];
-
-            // KNEU_REDIRECT_URI може бути не задано або зібрано як "${APP_URL}/login/complete"
-            // з APP_URL, що закінчується на "/", тож прибираємо подвійні слеші у шляху
-            $config['redirect'] = preg_replace('~(?<!:)/{2,}~', '/', $config['redirect'] ?: route('login.complete'));
-
-            return Socialite::buildProvider(KneuProvider::class, $config);
-        });
+        Event::listen(SocialiteWasCalled::class, [KneuExtendSocialite::class, 'handle']);
     }
 
     /**

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2ad39943c10e993c2a819d4fdd3b86f2",
+    "content-hash": "a3f85dbc1d8ac81e04466bc6e6b27d93",
     "packages": [
         {
             "name": "brick/math",
@@ -1132,6 +1132,60 @@
                 }
             ],
             "time": "2026-08-24T17:13:02+00:00"
+        },
+        {
+            "name": "kneu/laravel-socialite-provider",
+            "version": "v3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/berejant/kneu-laravel-socialite-provider.git",
+                "reference": "0a38966c692b923038dc0b95929a03f6a3de038d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/berejant/kneu-laravel-socialite-provider/zipball/0a38966c692b923038dc0b95929a03f6a3de038d",
+                "reference": "0a38966c692b923038dc0b95929a03f6a3de038d",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.8 || ^8.0",
+                "illuminate/http": "^12.0 || ^13.0",
+                "php": "^8.3",
+                "socialiteproviders/manager": "^4.10"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0 || ^11.0",
+                "phpunit/phpunit": "^12.5 || ^13.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "SocialiteProviders\\Kneu\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Anton Bereezhnyi",
+                    "email": "berejant@gmail.com"
+                }
+            ],
+            "description": "KNEU Provider for laravel/socialite package.",
+            "keywords": [
+                "kneu",
+                "laravel",
+                "oauth",
+                "socialite"
+            ],
+            "support": {
+                "issues": "https://github.com/berejant/kneu-laravel-socialite-provider/issues",
+                "source": "https://github.com/berejant/kneu-laravel-socialite-provider/tree/v3.0.0"
+            },
+            "time": "2026-12-30T10:43:02+00:00",
+            "published-time": "2026-12-30T10:43:55+00:00"
         },
         {
             "name": "laravel/framework",
@@ -3682,6 +3736,81 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.9.4"
             },
             "time": "2026-09-16T11:39:30+00:00"
+        },
+        {
+            "name": "socialiteproviders/manager",
+            "version": "4.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/SocialiteProviders/Manager.git",
+                "reference": "65ad770276875682e246e5435566146bf0baebf2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/SocialiteProviders/Manager/zipball/65ad770276875682e246e5435566146bf0baebf2",
+                "reference": "65ad770276875682e246e5435566146bf0baebf2",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^12.0 || ^13.0",
+                "laravel/socialite": "^5.29",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "mockery/mockery": "^1.6",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "SocialiteProviders\\Manager\\ServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SocialiteProviders\\Manager\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andy Wendt",
+                    "email": "andy@awendt.com"
+                },
+                {
+                    "name": "Anton Komarev",
+                    "email": "a.komarev@cybercog.su"
+                },
+                {
+                    "name": "Miguel Piedrafita",
+                    "email": "soy@miguelpiedrafita.com"
+                },
+                {
+                    "name": "atymic",
+                    "email": "atymicq@gmail.com",
+                    "homepage": "https://atymic.dev"
+                }
+            ],
+            "description": "Easily add new or override built-in providers in Laravel Socialite.",
+            "homepage": "https://socialiteproviders.com",
+            "keywords": [
+                "laravel",
+                "manager",
+                "oauth",
+                "providers",
+                "socialite"
+            ],
+            "support": {
+                "issues": "https://github.com/socialiteproviders/manager/issues",
+                "source": "https://github.com/socialiteproviders/manager"
+            },
+            "time": "2026-08-16T00:16:22+00:00",
+            "published-time": "2026-08-16T00:17:25+00:00"
         },
         {
             "name": "symfony/clock",
