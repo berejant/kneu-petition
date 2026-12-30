@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e06b36c40d191927cd6a1f866b8bdd5c",
+    "content-hash": "a3f85dbc1d8ac81e04466bc6e6b27d93",
     "packages": [
         {
             "name": "brick/math",
@@ -1135,16 +1135,16 @@
         },
         {
             "name": "kneu/laravel-socialite-provider",
-            "version": "dev-refactor/laravel-13-tests-ci",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/berejant/kneu-laravel-socialite-provider.git",
-                "reference": "92f76ad73325a989d55d4ec2220eb3770773ac05"
+                "reference": "0a38966c692b923038dc0b95929a03f6a3de038d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/berejant/kneu-laravel-socialite-provider/zipball/92f76ad73325a989d55d4ec2220eb3770773ac05",
-                "reference": "92f76ad73325a989d55d4ec2220eb3770773ac05",
+                "url": "https://api.github.com/repos/berejant/kneu-laravel-socialite-provider/zipball/0a38966c692b923038dc0b95929a03f6a3de038d",
+                "reference": "0a38966c692b923038dc0b95929a03f6a3de038d",
                 "shasum": ""
             },
             "require": {
@@ -1182,10 +1182,10 @@
             ],
             "support": {
                 "issues": "https://github.com/berejant/kneu-laravel-socialite-provider/issues",
-                "source": "https://github.com/berejant/kneu-laravel-socialite-provider/tree/refactor/laravel-13-tests-ci"
+                "source": "https://github.com/berejant/kneu-laravel-socialite-provider/tree/v3.0.0"
             },
-            "time": "2026-12-30T10:22:18+00:00",
-            "published-time": "2026-12-30T10:22:25+00:00"
+            "time": "2026-12-30T10:43:02+00:00",
+            "published-time": "2026-12-30T10:43:55+00:00"
         },
         {
             "name": "laravel/framework",
@@ -8989,18 +8989,9 @@
             "time": "2025-12-08T11:19:18+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "kneu/laravel-socialite-provider",
-            "version": "dev-refactor/laravel-13-tests-ci",
-            "alias": "3.0.0",
-            "alias_normalized": "3.0.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "kneu/laravel-socialite-provider": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
