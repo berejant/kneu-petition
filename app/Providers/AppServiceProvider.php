@@ -5,6 +5,7 @@ namespace Kneu\Petition\Providers;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Kneu\Petition\Petition;
 use Kneu\Petition\PetitionComment;
@@ -24,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Petition::class, PetitionPolicy::class);
         Gate::policy(PetitionComment::class, PetitionCommentPolicy::class);
+
+        // Не в routes/web.php: із закешованими маршрутами (php artisan optimize) той файл не виконується
+        Route::model('comment', PetitionComment::class);
 
         // Власні шаблони з розміткою Bootstrap 5: resources/views/vendor/pagination
         Paginator::defaultView('pagination::default');

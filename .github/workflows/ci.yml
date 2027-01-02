@@ -48,6 +48,12 @@ jobs:
 
       - run: composer test
 
+      # як на проді після php artisan optimize: routes/web.php тоді не виконується
+      - name: Тести із закешованими маршрутами
+        run: |
+          php artisan route:cache
+          php artisan test
+
   frontend:
     name: Збірка фронтенду
     runs-on: ubuntu-latest
