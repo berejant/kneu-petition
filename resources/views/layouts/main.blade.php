@@ -12,50 +12,49 @@
 </head>
 <body>
 
-<nav class="main-navbar">
+<nav class="main-navbar navbar navbar-expand-lg" data-bs-theme="dark">
     <div class="container-fluid">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
-                <span class="sr-only">Переключити навігацію</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="{{ url('/') }}">Петиції КНЕУ</a>
-        </div>
+        <a class="navbar-brand" href="{{ url('/') }}">Петиції КНЕУ</a>
 
-        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-            <ul class="nav navbar-nav">
-                <li @class(['active' => request()->routeIs('petitions.index.open')])>
-                    <a href="{{ route('petitions.index.open') }}">@lang('petition.filter.open')</a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar-collapse"
+                aria-controls="main-navbar-collapse" aria-expanded="false" aria-label="Переключити навігацію">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a @class(['nav-link', 'active' => request()->routeIs('petitions.index.open')]) href="{{ route('petitions.index.open') }}">@lang('petition.filter.open')</a>
                 </li>
 
-                <li @class(['active' => request()->routeIs('petitions.index.successful')])>
-                    <a href="{{ route('petitions.index.successful') }}">@lang('petition.filter.successful')</a>
+                <li class="nav-item">
+                    <a @class(['nav-link', 'active' => request()->routeIs('petitions.index.successful')]) href="{{ route('petitions.index.successful') }}">@lang('petition.filter.successful')</a>
                 </li>
 
-                <li @class(['active' => request()->routeIs('petitions.index')])>
-                    <a href="{{ route('petitions.index') }}">@lang('petition.filter.all')</a>
+                <li class="nav-item">
+                    <a @class(['nav-link', 'active' => request()->routeIs('petitions.index')]) href="{{ route('petitions.index') }}">@lang('petition.filter.all')</a>
                 </li>
 
-                <li @class(['active' => request()->routeIs('petitions.create')])>
-                    <a href="{{ route('petitions.create') }}">
-                        <button class="new-petition-button">Подати петицію</button>
+                <li class="nav-item">
+                    <a @class(['nav-link', 'active' => request()->routeIs('petitions.create')]) href="{{ route('petitions.create') }}">
+                        <span class="new-petition-button btn btn-sm btn-light">Подати петицію</span>
                     </a>
                 </li>
             </ul>
 
-            <ul class="nav navbar-nav navbar-right">
+            <ul class="navbar-nav">
                 @if(Auth::check())
-                    <li><a><i class="user-icon"></i> Раді бачити, {{ session('userName', 'шановний пане') }}!</a></li>
+                    <li class="nav-item">
+                        <span class="nav-link"><i class="icon icon-user"></i> Раді бачити, {{ session('userName', 'шановний пане') }}!</span>
+                    </li>
 
-                    <li><a href="#" class="logout-button">
-                            <i class="logout-icon"></i> Вийти
-                        </a></li>
+                    <li class="nav-item">
+                        <a href="#" class="logout-button nav-link"><i class="icon icon-logout"></i> Вийти</a>
+                    </li>
                 @else
-                    <li><a href="{{ route('login') }}">
-                        <i class="login-icon"></i> Увійти
-                    </a></li>
+                    <li class="nav-item">
+                        <a href="{{ route('login') }}" class="nav-link"><i class="icon icon-login"></i> Увійти</a>
+                    </li>
                 @endif
             </ul>
         </div><!-- /.navbar-collapse -->
@@ -68,12 +67,12 @@
     <div class="clearfix"></div>
     @yield('content')
 
-    <footer>
+    <footer class="text-center">
         Навчальний проект © 2016 КНЕУ
         <div id="developer">Розробка: Володимир Гужва, Антон Бережний</div>
     </footer>
 </div>
 
-    <form id="logout-form" class="logout-form" action="{{ url('/logout') }}" method="POST">{{ csrf_field() }}</form>
+    <form id="logout-form" class="d-none" action="{{ url('/logout') }}" method="POST">{{ csrf_field() }}</form>
 </body>
 </html>

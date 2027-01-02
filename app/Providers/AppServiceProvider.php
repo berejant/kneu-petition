@@ -25,7 +25,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Petition::class, PetitionPolicy::class);
         Gate::policy(PetitionComment::class, PetitionCommentPolicy::class);
 
-        Paginator::useBootstrapThree();
+        // Власні шаблони з розміткою Bootstrap 5: resources/views/vendor/pagination
+        Paginator::defaultView('pagination::default');
+        Paginator::defaultSimpleView('pagination::simple-default');
 
         Event::listen(SocialiteWasCalled::class, [KneuExtendSocialite::class, 'handle']);
     }
