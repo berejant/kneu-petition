@@ -1,0 +1,72 @@
+name: CI
+
+# Секретів не потребує: тести працюють на SQLite у пам'яті, зовнішні сервіси в них підмінено.
+# Репозиторій публічний, тому лише раннери GitHub: на self-hosted код із чужого PR виконувався б на сервері.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Новий запуск для тієї самої гілки чи PR скасовує попередній.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHPUnit (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # найстаріша версія, яку дозволяє composer.lock, і найновіша
+        php: ['8.4', '8.6']
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite
+          coverage: none
+
+      - run: composer validate --strict
+
+      - uses: ramsey/composer-install@v4
+
+      - name: .env і ключ застосунку
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - run: composer test
+
+      # як на проді після php artisan optimize: routes/web.php тоді не виконується
+      - name: Тести із закешованими маршрутами
+        run: |
+          php artisan route:cache
+          php artisan test
+
+  frontend:
+    name: Збірка фронтенду
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build

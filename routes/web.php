@@ -25,5 +25,3 @@ Route::get('/petitions/successful', [PetitionController::class, 'index'])->name(
 Route::post('/petitions/{petition}/vote', [PetitionController::class, 'vote'])->name('petitions.vote');
 Route::resource('petitions', PetitionController::class);
 Route::resource('petitions.comments', PetitionCommentController::class);
-
-Route::model('comment', Kneu\Petition\PetitionComment::class);
