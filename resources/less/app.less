@@ -1,34 +1,33 @@
 @charset "utf-8";
 
-@import "../../node_modules/bootstrap/less/bootstrap";
-@import "../../node_modules/bootswatch/paper/bootswatch";
-@import "../../node_modules/bootswatch/paper/variables";
+// Bootstrap 5 не має Less-версії, тому підключаємо скомпільовану тему Bootswatch
+// (materia – наступниця теми paper), а її класи використовуємо у шаблонах
+@import (css) "bootswatch/dist/materia/bootstrap.min.css";
 
+@import "icons";
 @import "layout/navbar";
 @import "petition/list";
 @import "petition/item";
-@import "petition/edit";
 @import "petition/progress";
 
+:root {
+  font-size: 14px;
+}
 
-@font-size-base: 14px;
-@icon-font-path: "../../node_modules/bootstrap/fonts/";
-@page-header-coefficient: 0.3;
-@pagination-active-bg: #46b560;
-@pagination-active-border: #055017;
-@pagination-color: #018c23;
-@pagination-hover-color: #000;
+body {
+  line-height: 1.846;
+}
 
 footer {
+  margin-top: 25px;
+  margin-bottom: 13px;
+
   &::before {
-    &:extend(hr);
     content: ' ';
     display: block;
-    margin-bottom: @line-height-computed / 2;
+    margin-bottom: 13px;
+    border-top: 1px solid #eee;
   }
-  .text-center;
-  margin-bottom: @line-height-computed / 2;
-  margin-top: 25px;
 }
 
 
@@ -52,14 +51,14 @@ textarea {
 }
 
 .pagination-row {
-  width: 100%;
-  text-align: center;
-
   .pagination {
-    margin: 0;
+    --bs-pagination-color: #018c23;
+    --bs-pagination-hover-color: #000;
+    --bs-pagination-focus-color: #018c23;
+    --bs-pagination-active-bg: #46b560;
+    --bs-pagination-active-border-color: #055017;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 25px 0 0;
   }
-}
-
-.logout-form {
-  &:extend(.hidden);
 }

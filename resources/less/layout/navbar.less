@@ -1,38 +1,29 @@
-@navbar-inverse-bg: #2b8c42;
-@navbar-inverse-link-color: #d7f7d7;
-
 .main-navbar {
-  &:extend(.navbar);
-  .navbar-inverse;
+  --bs-navbar-color: #d7f7d7;
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #d7f7d7;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-nav-link-padding-x: 15px;
+  margin-bottom: 26px;
+  background-color: #2b8c42;
 
   .navbar-brand {
-    padding-left: 64px;
+    padding: 0 0 0 64px;
+    margin-right: 15px;
+    line-height: 64px;
     background: url("../../images/logo.png") 0 center no-repeat;
   }
 
-  .navbar-nav > li > a {
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     height: 64px;
+
+    &.active {
+      background-color: #1f6630;
+    }
   }
-
-}
-
-.user-icon {
-  &:extend(.glyphicon);
-  .glyphicon-user;
-}
-
-.login-icon {
-  &:extend(.glyphicon);
-  .glyphicon-log-in;
-}
-
-.logout-icon {
-  &:extend(.glyphicon);
-  .glyphicon-log-out;
-}
-
-.new-petition-button {
-  &:extend(.btn);
-  .btn-sm;
-  .btn-default;
 }
